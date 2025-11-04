@@ -439,6 +439,43 @@ function App() {
                 </div>
               ))}
             </div>
+            <div className="bg-gray-900 p-4 rounded border border-gray-800">
+              <h3 className="font-semibold mb-2">Runtime Visibility Sources</h3>
+              <p className="text-sm text-gray-400 mb-3">These sources give you runtime visibility — i.e., what’s being called in the wild.</p>
+              <div className="overflow-x-auto">
+                <table className="w-full table-auto border-collapse">
+                  <thead>
+                    <tr className="bg-gray-800 text-left">
+                      <th className="px-3 py-2 border border-gray-800">Source</th>
+                      <th className="px-3 py-2 border border-gray-800">What You Get</th>
+                      <th className="px-3 py-2 border border-gray-800">Example Insight</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="px-3 py-2 border border-gray-800">Palo Alto / Network Firewalls</td>
+                      <td className="px-3 py-2 border border-gray-800">Layer-7 visibility into REST and JSON RPC traffic</td>
+                      <td className="px-3 py-2 border border-gray-800">“External IP X hitting /api/v1/user/auth”</td>
+                    </tr>
+                    <tr>
+                      <td className="px-3 py-2 border border-gray-800">CrowdStrike / EDR Telemetry</td>
+                      <td className="px-3 py-2 border border-gray-800">Process → network mapping</td>
+                      <td className="px-3 py-2 border border-gray-800">“Service A (Python process) sending REST calls to api.internal.local”</td>
+                    </tr>
+                    <tr>
+                      <td className="px-3 py-2 border border-gray-800">Splunk / SIEM</td>
+                      <td className="px-3 py-2 border border-gray-800">Unified HTTP logs from proxies, load balancers, and app servers</td>
+                      <td className="px-3 py-2 border border-gray-800">“Detected 312 unique API endpoints in 24h window”</td>
+                    </tr>
+                    <tr>
+                      <td className="px-3 py-2 border border-gray-800">Vulnerability Scanners (Tenable/Qualys)</td>
+                      <td className="px-3 py-2 border border-gray-800">Web service fingerprinting, known API gateways</td>
+                      <td className="px-3 py-2 border border-gray-800">“Port 8443 exposes /openapi.json on host Y”</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         ) : (
           <div className="space-y-4">
@@ -466,6 +503,24 @@ function App() {
                   <li>- Heuristics on endpoint names and auth</li>
                   <li>- Source-of-truth context (e.g., observed via Splunk)</li>
                   <li>- Activity signal (calls/day) and exposure</li>
+                </ul>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-gray-900 p-4 rounded border border-gray-800">
+                <h3 className="font-semibold mb-1">We will</h3>
+                <ul className="list-disc pl-5 text-sm text-gray-300 space-y-1">
+                  <li>Identify active APIs actually serving traffic</li>
+                  <li>Highlight external exposure and auth anomalies</li>
+                  <li>Work with zero developer buy-in</li>
+                </ul>
+              </div>
+              <div className="bg-gray-900 p-4 rounded border border-gray-800">
+                <h3 className="font-semibold mb-1">We won't</h3>
+                <ul className="list-disc pl-5 text-sm text-gray-300 space-y-1">
+                  <li>See dormant APIs (no traffic yet)</li>
+                  <li>See dev/staging environments</li>
+                  <li>Understand business context or source ownership</li>
                 </ul>
               </div>
             </div>
